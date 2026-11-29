@@ -1,0 +1,44 @@
+﻿========================================================
+ 4.8 私服 关键配置说明（2026-11-29 验证可进游戏）
+========================================================
+
+【必须这样配，否则客户端解不出包】
+
+server.game.useXorEncryption   = true     ← 必须 true（客户端用 XOR）
+server.game.useUniquePacketKey = false    ← 必须 false（客户端补丁不支持动态密钥）
+
+配置错的表现：
+  · uniqueKey=true  → token 过后两端密钥不同
+    → 日志刷 RECV: UNKNOWN (4573/21148/21548...) + 客户端反复重连
+  · useXorEncryption=false → 日志刷 "Bad Data Package Received: got -29633"
+
+【客户端补丁】
+
+文件: YuanShen_Data\Plugins\Astrolabe.dll
+  · 原版备份: Astrolabe.dll.orig（9.1 MB）
+  · 补丁: 552.5 KB，内含 http://192.168.31.215:4800
+  · 补丁会拦截 bal.yuanshen.com / dispatchcnglobal / dispatchosglobal
+
+⚠️ 客户端目录必须是纯英文路径！
+  H:\YuanShen_4.8.0     ✅ 可以
+  H:\原神4.8            ❌ 补丁会因为 UTF-8 解析失败而 panic
+
+【验证成功的日志特征】
+
+  [Dispatch] Client 192.168.31.215 request: query_region_list
+  [Dispatch] 客户端 192.168.31.215 已通过 token 登录，UID 为 10004
+  [Dispatch] Client 127.0.0.1 request: query_cur_region/os_usa
+  客户端 /127.0.0.1:xxxxx 已连接
+  RECV: GetPlayerTokenReq (4210)
+  SEND: GetPlayerTokenRsp (6796)
+  [TokenReq] 4.8 token response queued for UID 10004
+  RECV: PlayerLoginReq (9286)
+  → 然后会刷一堆 SEND: UNKNOWN (xxxxx)，这是正常的
+    （jar 里的 opcode 名字表没有 4.8 名字，但包本身是对的）
+
+【日志噪音】
+
+  server.game.logPackets = "ALL"  会打印所有包（很吵）
+  平时建议改成 "NONE"，排查问题时再开 "ALL"
+
+========================================================
