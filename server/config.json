@@ -23,8 +23,8 @@
     "document": "EN"
   },
   "account": {
-    "autoCreate": true,
-    "EXPERIMENTAL_RealPassword": false,
+    "autoCreate": false,
+    "EXPERIMENTAL_RealPassword": true,
     "defaultPermissions": [],
     "maxPlayer": -1
   },
@@ -38,8 +38,8 @@
       "startImmediately": false,
       "bindAddress": "0.0.0.0",
       "bindPort": 4800,
-      "accessAddress": "127.0.0.1",
-      "accessPort": 0,
+      "accessAddress": "192.168.31.215",
+      "accessPort": 4800,
       "encryption": {
         "useEncryption": false,
         "useInRouting": false,
@@ -62,15 +62,15 @@
     "game": {
       "bindAddress": "0.0.0.0",
       "bindPort": 22101,
-      "accessAddress": "127.0.0.1",
-      "accessPort": 0,
-      "useUniquePacketKey": true,
+      "accessAddress": "192.168.31.215",
+      "accessPort": 22101,
+      "useUniquePacketKey": false,
       "useXorEncryption": true,
       "loadEntitiesForPlayerRange": 300,
       "enableScriptInBigWorld": true,
       "enableConsole": true,
       "kcpInterval": 20,
-      "logPackets": "NONE",
+      "logPackets": "ALL",
       "isShowPacketPayload": false,
       "isShowLoopPackets": false,
       "cacheSceneEntitiesEveryRun": false,
@@ -129,12 +129,25 @@
           1002,
           4010
         ],
-        "welcomeMessage": "Welcome! 您可以直接在此输入指令",
+        "welcomeMessage": "Welcome to Juzi GC 4.8!",
         "welcomeMail": {
-          "title": "Welcome to a LunaGC 4.7.0",
-          "content": "Hi there!\r\nWelcome to LunaGC!\n",
-          "sender": "Kei-Luna",
-          "items": []
+          "title": "欢迎来到橘子GC 4.8",
+          "content": "欢迎！这是开服礼包，点收取即可获得。",
+          "sender": "橘子GC",
+          "items": [
+            {
+              "itemId": 201,
+              "itemCount": 1600
+            },
+            {
+              "itemId": 223,
+              "itemCount": 10
+            },
+            {
+              "itemId": 202,
+              "itemCount": 100000
+            }
+          ]
         }
       },
       "serverAccount": {
@@ -188,14 +201,14 @@
     },
     "debugMode": {
       "serverLoggerLevel": {
-        "levelInt": 10000,
-        "levelStr": "DEBUG"
+        "levelInt": 20000,
+        "levelStr": "INFO"
       },
       "servicesLoggersLevel": {
         "levelInt": 20000,
         "levelStr": "INFO"
       },
-      "logPackets": "ALL",
+      "logPackets": "NONE",
       "isShowPacketPayload": false,
       "isShowLoopPackets": false,
       "logRequests": "ALL"
