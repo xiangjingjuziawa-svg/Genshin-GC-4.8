@@ -59,3 +59,14 @@
 ## 联系
 
 QQ 3663976282 ｜ xiangjingjuziawa@gmail.com
+---
+
+## 源码快照（2026-12-12）
+
+Release **v1.3.0** 附带完整源码与修复文档：
+
+- GC48-LunaGC-src-1212.zip — LunaGC_4.8.0 源码 + 我们在用的全部修改
+- 今日修复清单_1212.md — 当天修的问题清单
+- 密码校验说明.md — 客户端 RSA 公钥替换原理（换客户端必须重做）
+
+下载：https://github.com/xiangjingjuziawa-svg/Genshin-GC-4.8/releases/tag/v1.3.0
